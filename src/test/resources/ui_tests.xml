@@ -1,0 +1,32 @@
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="YandexTests" parallel="tests" thread-count="3">
+
+  <listeners>
+    <listener class-name="org.example.listeners.FailureTestListener"/>
+    <listener class-name="org.example.listeners.OpenCloseBrowserListener"/>
+  </listeners>
+
+  <test name="Yandex Test - Regression">
+    <groups>
+      <run>
+        <exclude name="deprecated"/>
+        <include name="regression"/>
+      </run>
+    </groups>
+    <classes>
+      <class name="org.example.YandexTest"/>
+    </classes>
+  </test>
+
+  <test name="Yandex Test - Smoke">
+    <groups>
+      <run>
+        <exclude name="deprecated"/>
+        <include name="smoke"/>
+      </run>
+    </groups>
+    <classes>
+      <class name="org.example.YandexTest"/>
+    </classes>
+  </test>
+</suite>

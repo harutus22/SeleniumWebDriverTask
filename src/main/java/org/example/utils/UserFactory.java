@@ -7,12 +7,13 @@ import org.example.model.User;
 public class UserFactory {
   private static final String LOGIN = "username";
   private static final String PASSWORD = "password";
-  public static final String PASSWORD2 = "password2";
+  private static final String PASSWORD2 = "password2";
+  private static final String USER_CREDENTIALS = "user_credentials";
 
   private static ResourceBundle resourceBundle = getEnvironmentPropertiesFilePath();
 
   private static ResourceBundle getEnvironmentPropertiesFilePath() {
-    return ResourceBundle.getBundle("user_credentials");
+    return ResourceBundle.getBundle(USER_CREDENTIALS);
   }
 
   public static String getValueOf(String key) {

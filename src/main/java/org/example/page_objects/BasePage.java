@@ -1,5 +1,7 @@
 package org.example.page_objects;
 
+import static org.example.logger.LoggerManager.logMessage;
+
 import org.example.utils.SingletonWebDriver;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
@@ -14,12 +16,12 @@ public abstract class BasePage {
   }
 
   public BasePage openPage(String url){
+    logMessage("Opening page: %s", url);
     driver.get(url);
     return this;
   }
 
   public void closeDriver(){
-    if (driver != null)
       SingletonWebDriver.closeDriver();
   }
 }

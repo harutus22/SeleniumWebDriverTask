@@ -13,6 +13,7 @@ import org.testng.annotations.Test;
 
 import static org.testng.Assert.*;
 
+@Test(groups = {"smoke"})
 public class YandexTest {
 
   private MainPage mainPage;
@@ -66,6 +67,5 @@ public class YandexTest {
   @AfterClass
   public void close() {
     mainPage.clickAccountIcon().clickExitAccountButton();
-    mainPage.closeDriver();
   }
 }

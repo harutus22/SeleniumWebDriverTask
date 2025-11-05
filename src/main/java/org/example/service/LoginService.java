@@ -4,10 +4,11 @@ import org.example.model.User;
 import org.example.page_objects.StartPage;
 import org.example.page_objects.LoginPage;
 import org.example.page_objects.MainPage;
+import org.example.utils.EnvironmentFactory;
 
 public class LoginService {
 
-  private final String URL = "https://360.yandex.com/mail/";
+  private final String URL = EnvironmentFactory.getUrl();
 
   public MainPage loginWithCredentials(User user){
     new StartPage().openPage(URL).clickLoginButton();
